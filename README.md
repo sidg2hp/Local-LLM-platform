@@ -11,7 +11,7 @@ This platform serves as a visualizer to understand how data propagates through t
 - **Attention Matrix Visualizer**: Visual representation of attention weights.
 - **Runtime Metrics Inspector**: Latency, tensor shapes, and sparsity rates.
 - **Numerical Anomaly Ledger**: Detects and logs outlier features and clipping risks.
-
+ 
 ## Build Instructions
 1. Ensure you have CMake and a C++ compiler installed.
 2. Clone the repository and navigate into it.
