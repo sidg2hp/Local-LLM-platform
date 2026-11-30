@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Inspect transformer execution with a synthetic replay console or import your own packet traces."
+    />
+    <meta name="theme-color" content="#151a22" />
+    <title>LayerScope · LLM instrumentation</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <strong>▧ LAYERSCOPE</strong>
+      <nav>
+        <span class="badge">INSTRUMENTATION / REPLAY</span
+        ><a href="https://github.com/sidg2hp/Local-LLM-platform">Source code</a>
+      </nav>
+    </header>
+    <main class="wrap">
+      <section class="hero">
+        <div>
+          <span class="eyebrow">Inside the forward pass</span>
+          <h1>Every layer.<br /><em>Under the lens.</em></h1>
+        </div>
+        <p>
+          A signal desk for transformer execution. Scrub packets, isolate slow
+          operations, and inspect numerical outliers.<br /><span
+            class="badge"
+            id="mode"
+            >Synthetic fixture · no model connected</span
+          >
+        </p>
+      </section>
+      <div class="toolbar">
+        <button id="play" class="primary">Play replay</button
+        ><button id="reset">Reset fixture</button
+        ><label class="file-button"
+          >Import JSON trace<input
+            type="file"
+            id="import"
+            accept=".json,application/json" /></label
+        ><button id="export">Export trace</button
+        ><span id="progress" role="status"></span>
+      </div>
+      <p id="error" class="error" role="alert"></p>
+      <div class="stats" id="stats"></div>
+      <div class="console-grid">
+        <aside class="panel">
+          <span class="eyebrow">Model topology</span>
+          <h2>Execution tree</h2>
+          <div id="tree" class="tree"></div>
+          <p class="note">
+            Select a layer to filter the packet stream. The native C++ app’s
+            model hook is a prototype.
+          </p>
+        </aside>
+        <section class="panel signal">
+          <div class="section-title">
+            <h2>Latency fingerprint</h2>
+            <span class="badge">ms / packet</span>
+          </div>
+          <div id="chart"></div>
+          <label
+            >Replay position <output id="position"></output
+            ><input id="scrub" type="range" min="0" max="47" value="0"
+          /></label>
+          <div id="detail" class="detail" aria-live="polite"></div>
+        </section>
+        <section class="panel">
+          <h2>Numerical anomaly ledger</h2>
+          <p class="note">
+            Threshold: activation max &gt; 8 or CPU fallback. Diagnostic flags,
+            not proof of model failure.
+          </p>
+          <div id="anomalies"></div>
+        </section>
+        <section class="panel packets">
+          <div class="section-title">
+            <h2>Packet stream</h2>
+            <span id="filter-label" class="badge">All operations</span>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Packet</th>
+                  <th>Operation</th>
+                  <th>Device</th>
+                  <th>Latency</th>
+                  <th>Max</th>
+                </tr>
+              </thead>
+              <tbody id="packets"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+      <footer>
+        <span>LAYERSCOPE / a closer look at computation</span
+        ><span>Fixture replay + user-imported JSON. No live inference.</span>
+      </footer>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
