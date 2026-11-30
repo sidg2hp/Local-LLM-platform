@@ -333,6 +333,14 @@ header strong {
   border-color: transparent;
   color: #95ad9e;
 }
+.tree {
+  max-height: 390px;
+  overflow-y: auto;
+  scrollbar-color: #47664d #101c18;
+}
+.console-grid {
+  align-items: start;
+}
 .tree button[aria-pressed="true"] {
   color: #d8ffaf;
   border-color: #47664d;
@@ -404,5 +412,30 @@ h2 {
   }
   header .badge {
     display: none;
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 600px) {
+  header {
+    flex-wrap: wrap;
+  }
+  header nav {
+    flex-wrap: wrap;
+  }
+  .badge {
+    max-width: 100%;
+    white-space: normal;
+  }
+  .stats {
+    grid-template-columns: 1fr;
+  }
+  .stats strong {
+    font-size: 28px;
+  }
+  .chart text {
+    font-size: 18px;
   }
 }

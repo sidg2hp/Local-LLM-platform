@@ -20,8 +20,10 @@ function render() {
     `<div><strong>${s.total.toFixed(2)} ms</strong><span>Cumulative execution</span></div><div><strong>${s.mean.toFixed(2)} ms</strong><span>Mean latency</span></div><div><strong>${s.flags}</strong><span>Flagged packets</span></div>`;
   $("chart").innerHTML = chart(
     [
+      { values: packets.map((p) => p.latency_ms), color: "#49634f", width: 2 },
       {
-        values: packets.map((p, i) => (i <= at ? p.latency_ms : 0)),
+        values: packets.slice(0, at + 1).map((p) => p.latency_ms),
+        total: packets.length,
         color: "#d8ffaf",
       },
     ],
@@ -29,6 +31,9 @@ function render() {
       max: Math.max(1, ...packets.map((p) => p.latency_ms)) * 1.15,
       xLabel: `Packets 1–${packets.length}`,
       yLabel: "Execution latency · ms",
+      xMin: 1,
+      xMax: Math.max(2, packets.length),
+      xTicks: [1, packets.length],
     },
   );
   $("detail").innerHTML =
