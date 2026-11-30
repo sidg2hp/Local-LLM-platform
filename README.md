@@ -1,5 +1,7 @@
 # Local LLM Instrumentation, Tracing, and Replay Platform
 
+**[Open the interactive web demo](https://layerscope-sidg.vercel.app)** · [Demo scope, limitations and local setup](WEB_DEMO.md)
+
 A lightweight telemetry and diagnostic tool for local transformer models, written in C++ using FTXUI.
 
 ## Overview
